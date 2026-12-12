@@ -4,7 +4,7 @@ A full-browser **Manifest V3 Google Chrome theme** and **60fps animated New Tab 
 
 Designed for both **Vertical Tabs** and standard horizontal tabs in Google Chrome, with every UI color sampled directly from the Sanctum Sanctorum artwork (`theme/images/ntp_background.png`).
 
-![Sorcerer Supreme Chrome Theme & Dynamic New Tab](assets/screenshot.png)
+![Sorcerer Supreme Chrome Theme & Dynamic New Tab](assets/screenshot.gif)
 
 ---
 
@@ -43,7 +43,7 @@ Designed for both **Vertical Tabs** and standard horizontal tabs in Google Chrom
 ```text
 sorcerer-supreme-chrome-theme/
 ├── assets/
-│   └── screenshot.png             # Preview screenshot of the Dynamic Sanctum New Tab
+│   └── screenshot.gif             # Animated preview of the theme & Dynamic New Tab features
 ├── theme/                         # Load-unpacked MV3 Chrome Theme (frame, toolbar, tabs, Incognito)
 │   ├── manifest.json
 │   ├── icons/                     # Extension icons (16, 48, 128)
