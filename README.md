@@ -4,6 +4,8 @@ A full-browser **Manifest V3 Google Chrome theme** and **60fps animated New Tab 
 
 Designed for both **Vertical Tabs** and standard horizontal tabs in Google Chrome, with every UI color sampled directly from the Sanctum Sanctorum artwork (`theme/images/ntp_background.png`).
 
+![Sorcerer Supreme Chrome Theme & Dynamic New Tab](assets/screenshot.png)
+
 ---
 
 ## Features
@@ -40,6 +42,8 @@ Designed for both **Vertical Tabs** and standard horizontal tabs in Google Chrom
 
 ```text
 sorcerer-supreme-chrome-theme/
+├── assets/
+│   └── screenshot.png             # Preview screenshot of the Dynamic Sanctum New Tab
 ├── theme/                         # Load-unpacked MV3 Chrome Theme (frame, toolbar, tabs, Incognito)
 │   ├── manifest.json
 │   ├── icons/                     # Extension icons (16, 48, 128)
@@ -51,8 +55,9 @@ sorcerer-supreme-chrome-theme/
 │   ├── newtab.js
 │   ├── icons/
 │   └── assets/
-└── scripts/
-    └── generate_theme_assets.py   # Procedural PNG asset generator & asset sync script
+├── scripts/
+│   └── generate_theme_assets.py   # Procedural PNG asset generator & asset sync script
+└── LICENSE                        # MIT License
 ```
 
 > **Why are `theme/` and `newtab-extension/` separate?** Chrome's Manifest V3 rules forbid combining `"theme"` and `"chrome_url_overrides"` in a single `manifest.json`. You can install `theme/` alone for static browser styling, or load both together for the full browser theme + 60fps animated New Tab page.
