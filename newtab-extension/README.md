@@ -1,6 +1,6 @@
 # Sorcerer Supreme: Dynamic Sanctum New Tab (Companion Extension)
 
-A lightweight **Manifest V3** companion extension for `../theme` providing a **60fps animated Sorcerer Supreme New Tab Page** and custom **MP4 / WebM / GIF live wallpaper** support, built strictly with colors sampled from the Sanctum Sanctorum artwork.
+A lightweight **Manifest V3** companion extension for `../theme` providing a **60fps animated Sorcerer Supreme New Tab Page** with Eldritch mandalas, Eye of Agamotto glyphs, multi-engine search, and customizable portal shortcuts, built strictly with colors sampled from the Sanctum Sanctorum artwork.
 
 ## Install Together with the Theme
 

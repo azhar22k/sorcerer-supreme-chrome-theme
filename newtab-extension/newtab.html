@@ -10,8 +10,6 @@
   <!-- Dynamic Background Layers -->
   <div id="bg-stage" class="bg-stage">
     <img id="bg-static-img" class="bg-media" src="assets/ntp_background.png" alt="" />
-    <video id="bg-video" class="bg-media hidden" autoplay loop muted playsinline></video>
-    <img id="bg-gif" class="bg-media hidden" alt="" />
     <div class="bg-vignette"></div>
     <canvas id="mystic-canvas"></canvas>
   </div>
@@ -83,13 +81,6 @@
     <div class="dock-controls">
       <button type="button" id="toggle-fx-btn" class="dock-btn active" title="Toggle 60fps animated Eldritch canvas">
         MYSTIC FX: ON
-      </button>
-      <label class="dock-btn upload-label" title="Load a custom MP4, WebM, or GIF background">
-        UPLOAD VIDEO / GIF
-        <input id="media-upload" type="file" accept="video/mp4,video/webm,video/quicktime,image/gif" hidden />
-      </label>
-      <button type="button" id="reset-bg-btn" class="dock-btn hidden" title="Revert to default Sanctum artwork">
-        DEFAULT BG
       </button>
       <button type="button" id="zen-btn" class="dock-btn" title="Hide UI to view pure live artwork">
         ASTRAL ZEN

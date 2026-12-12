@@ -125,55 +125,24 @@ def add_benday_halftone(
 
 def generate_frame_texture(
     filename: str,
-    base_top: tuple[int, int, int],
-    base_bot: tuple[int, int, int],
+    base_rgb: tuple[int, int, int],
     dot_rgb: tuple[int, int, int],
     dot_alpha: float,
-    accent_primary: tuple[int, int, int],
-    accent_secondary: tuple[int, int, int],
-    accent_alpha: float,
-    w: int = 1920,
-    h: int = 120,
+    w: int = 480,
+    h: int = 240,
 ) -> None:
+    """Generate a 2D-seamless comic halftone frame texture.
+    Uniform in X and Y so it tiles cleanly both horizontally (top frame)
+    and vertically (Chrome Vertical Tabs sidebar) with zero seam lines.
+    """
     buf = bytearray(w * h * 4)
+    row = bytes([clamp(base_rgb[0]), clamp(base_rgb[1]), clamp(base_rgb[2]), 255]) * w
     for y in range(h):
-        t = y / max(1, h - 1)
-        r = base_top[0] * (1 - t) + base_bot[0] * t
-        g = base_top[1] * (1 - t) + base_bot[1] * t
-        b = base_top[2] * (1 - t) + base_bot[2] * t
-        row = bytes([clamp(r), clamp(g), clamp(b), 255]) * w
         buf[y * w * 4 : (y + 1) * w * 4] = row
 
-    add_benday_halftone(buf, w, h, spacing=12, max_radius=2.5, dot_rgb=dot_rgb, max_alpha=dot_alpha, y_fade_mode="top")
-
-    # Seamless periodic Mirror Dimension diamond facets + mystic rune ticks (1920 / 240 = 8)
-    period = 240
-    pr, pg, pb = accent_primary
-    sr, sg, sb = accent_secondary
-
-    for x in range(w):
-        px = x % period
-        # Comic ink top edge & Eldritch gold/violet accent line
-        blend_pixel(buf, x * 4, 8, 7, 15, 0.9)
-        blend_pixel(buf, (w + x) * 4, pr, pg, pb, accent_alpha * 0.65)
-
-        # Subtle Mirror Dimension crystal facet chevrons
-        if 40 <= px <= 100:
-            dy = abs(px - 70) // 2
-            ty = 22 + dy
-            if 0 <= ty < h:
-                blend_pixel(buf, (ty * w + x) * 4, sr, sg, sb, accent_alpha * 0.30)
-                blend_pixel(buf, ((ty + 1) * w + x) * 4, pr, pg, pb, accent_alpha * 0.14)
-
-        # Delicate mystic scale marks along top
-        if px % 30 == 0:
-            tick_h = 6 if (px % 60 == 0) else 3
-            for ty in range(3, 3 + tick_h):
-                blend_pixel(buf, (ty * w + x) * 4, sr, sg, sb, accent_alpha * 0.40)
-
-        # Bottom horizon hairline meeting the tab strip
-        blend_pixel(buf, ((h - 2) * w + x) * 4, pr, pg, pb, accent_alpha * 0.45)
-        blend_pixel(buf, ((h - 1) * w + x) * 4, 8, 7, 15, 0.85)
+    add_benday_halftone(
+        buf, w, h, spacing=12, max_radius=1.8, dot_rgb=dot_rgb, max_alpha=dot_alpha, y_fade_mode="uniform"
+    )
 
     write_png(os.path.join(IMAGES_DIR, filename), w, h, buf)
 
@@ -218,10 +187,10 @@ def generate_frame_overlay(
 
 
 def generate_toolbar_texture(w: int = 1920, h: int = 140) -> None:
-    """Cloak-Crimson & Astral-Void toolbar with comic halftone + Eldritch Gold / Agamotto Emerald trims."""
+    """Sanctum-Slate & Astral-Void toolbar with comic halftone + Eldritch Gold / Agamotto Emerald trims."""
     buf = bytearray(w * h * 4)
-    top = (34, 18, 28)   # Deep blend of Astral Void + Cloak Crimson
-    bot = (20, 14, 28)   # Deep Astral Void
+    top = (30, 27, 52)   # Elevated Sanctum Slate
+    bot = (24, 22, 42)   # Deep Sanctum Slate
     for y in range(h):
         t = y / max(1, h - 1)
         r = top[0] * (1 - t) + bot[0] * t
@@ -231,14 +200,14 @@ def generate_toolbar_texture(w: int = 1920, h: int = 140) -> None:
         buf[y * w * 4 : (y + 1) * w * 4] = row
 
     add_benday_halftone(
-        buf, w, h, spacing=12, max_radius=1.9, dot_rgb=CLOAK_CRIMSON, max_alpha=0.13, y_fade_mode="uniform"
+        buf, w, h, spacing=12, max_radius=1.7, dot_rgb=DARK_DIM_VIOLET, max_alpha=0.10, y_fade_mode="uniform"
     )
 
     for x in range(w):
-        blend_pixel(buf, x * 4, *ELDRITCH_GOLD, 0.60)
-        blend_pixel(buf, (w + x) * 4, *CLOAK_CRIMSON, 0.45)
+        blend_pixel(buf, x * 4, *ELDRITCH_GOLD, 0.55)
+        blend_pixel(buf, (w + x) * 4, *CLOAK_CRIMSON, 0.28)
         blend_pixel(buf, ((h - 2) * w + x) * 4, *AGAMOTTO_EMERALD, 0.30)
-        blend_pixel(buf, ((h - 1) * w + x) * 4, 8, 7, 15, 0.90)
+        blend_pixel(buf, ((h - 1) * w + x) * 4, 8, 7, 15, 0.85)
 
     write_png(os.path.join(IMAGES_DIR, "theme_toolbar.png"), w, h, buf)
 
@@ -422,46 +391,30 @@ def generate_extension_icon(size: int) -> None:
 
 def main() -> None:
     print("Generating Sorcerer Supreme: Mystic Arts & Comics Chrome assets...")
-    # 1. Window Frames
+    # 1. Window Frames (2D-seamless for both horizontal frame & vertical tab sidebar)
     generate_frame_texture(
         "theme_frame.png",
-        base_top=ASTRAL_VOID,
-        base_bot=ASTRAL_SLATE,
-        dot_rgb=CLOAK_CRIMSON,
-        dot_alpha=0.22,
-        accent_primary=ELDRITCH_GOLD,
-        accent_secondary=AGAMOTTO_EMERALD,
-        accent_alpha=0.80,
+        base_rgb=ASTRAL_VOID,
+        dot_rgb=DARK_DIM_VIOLET,
+        dot_alpha=0.14,
     )
     generate_frame_texture(
         "theme_frame_inactive.png",
-        base_top=(22, 21, 35),
-        base_bot=(26, 25, 40),
+        base_rgb=(18, 17, 32),
         dot_rgb=MIRROR_CRYSTAL,
-        dot_alpha=0.13,
-        accent_primary=MIRROR_CRYSTAL,
-        accent_secondary=ASTRAL_SLATE,
-        accent_alpha=0.32,
+        dot_alpha=0.07,
     )
     generate_frame_texture(
         "theme_frame_incognito.png",
-        base_top=(20, 12, 32),
-        base_bot=(28, 16, 44),
+        base_rgb=(20, 12, 32),
         dot_rgb=DARK_DIM_VIOLET,
-        dot_alpha=0.28,
-        accent_primary=DARK_DIM_VIOLET,
-        accent_secondary=AGAMOTTO_EMERALD,
-        accent_alpha=0.85,
+        dot_alpha=0.20,
     )
     generate_frame_texture(
         "theme_frame_incognito_inactive.png",
-        base_top=(26, 20, 36),
-        base_bot=(30, 24, 42),
+        base_rgb=(24, 18, 36),
         dot_rgb=MIRROR_CRYSTAL,
-        dot_alpha=0.12,
-        accent_primary=DARK_DIM_VIOLET,
-        accent_secondary=MIRROR_CRYSTAL,
-        accent_alpha=0.32,
+        dot_alpha=0.07,
     )
 
     # 2. Frame Overlays
@@ -482,39 +435,39 @@ def main() -> None:
     # 4. Background Tabs
     generate_tab_texture(
         "theme_tab_background.png",
-        top_rgb=(18, 17, 32),
-        bot_rgb=ASTRAL_SLATE,
+        top_rgb=ASTRAL_SLATE,
+        bot_rgb=(18, 17, 32),
         dot_rgb=AGAMOTTO_EMERALD,
-        dot_alpha=0.11,
-        highlight_rgb=CLOAK_CRIMSON,
-        highlight_alpha=0.50,
+        dot_alpha=0.08,
+        highlight_rgb=ELDRITCH_GOLD,
+        highlight_alpha=0.28,
     )
     generate_tab_texture(
         "theme_tab_background_inactive.png",
-        top_rgb=(24, 23, 38),
-        bot_rgb=(28, 27, 42),
+        top_rgb=(24, 23, 40),
+        bot_rgb=ASTRAL_SLATE,
         dot_rgb=MIRROR_CRYSTAL,
-        dot_alpha=0.08,
+        dot_alpha=0.06,
         highlight_rgb=MIRROR_CRYSTAL,
-        highlight_alpha=0.25,
+        highlight_alpha=0.20,
     )
     generate_tab_texture(
         "theme_tab_background_incognito.png",
-        top_rgb=(24, 15, 38),
-        bot_rgb=(32, 19, 48),
+        top_rgb=(28, 17, 44),
+        bot_rgb=(22, 14, 36),
         dot_rgb=DARK_DIM_VIOLET,
-        dot_alpha=0.18,
+        dot_alpha=0.16,
         highlight_rgb=DARK_DIM_VIOLET,
-        highlight_alpha=0.55,
+        highlight_alpha=0.45,
     )
     generate_tab_texture(
         "theme_tab_background_incognito_inactive.png",
-        top_rgb=(28, 22, 40),
-        bot_rgb=(32, 26, 44),
+        top_rgb=(30, 22, 44),
+        bot_rgb=(26, 19, 38),
         dot_rgb=MIRROR_CRYSTAL,
-        dot_alpha=0.08,
+        dot_alpha=0.07,
         highlight_rgb=DARK_DIM_VIOLET,
-        highlight_alpha=0.28,
+        highlight_alpha=0.25,
     )
 
     # 5. Window control bg & NTP attribution badge

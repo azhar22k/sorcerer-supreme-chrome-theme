@@ -186,114 +186,10 @@
     modal.classList.add("hidden");
   });
 
-  // ---------------------------------------------------------------------------
-  // 4. Custom Video / Animated GIF Backdrop (IndexedDB Persistence)
-  // ---------------------------------------------------------------------------
-  const DB_NAME = "SanctumMediaDB";
-  const STORE_NAME = "backdrop";
-  const MEDIA_KEY = "custom_bg";
-
   const staticImg = document.getElementById("bg-static-img");
-  const bgVideo = document.getElementById("bg-video");
-  const bgGif = document.getElementById("bg-gif");
-  const mediaUpload = document.getElementById("media-upload");
-  const resetBgBtn = document.getElementById("reset-bg-btn");
-
-  let activeObjectUrl = null;
-
-  function openMediaDB() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, 1);
-      req.onupgradeneeded = () => {
-        if (!req.result.objectStoreNames.contains(STORE_NAME)) {
-          req.result.createObjectStore(STORE_NAME);
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function saveCustomMedia(file) {
-    const db = await openMediaDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put({ blob: file, type: file.type }, MEDIA_KEY);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  async function loadCustomMedia() {
-    const db = await openMediaDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const req = tx.objectStore(STORE_NAME).get(MEDIA_KEY);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => reject(req.error);
-    });
-  }
-
-  async function clearCustomMedia() {
-    const db = await openMediaDB();
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).delete(MEDIA_KEY);
-      tx.oncomplete = () => resolve();
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  function applyMediaRecord(record) {
-    if (activeObjectUrl) {
-      URL.revokeObjectURL(activeObjectUrl);
-      activeObjectUrl = null;
-    }
-
-    if (!record || !record.blob) {
-      bgVideo.pause();
-      bgVideo.removeAttribute("src");
-      bgVideo.classList.add("hidden");
-      bgGif.classList.add("hidden");
-      staticImg.classList.remove("hidden");
-      resetBgBtn.classList.add("hidden");
-      return;
-    }
-
-    activeObjectUrl = URL.createObjectURL(record.blob);
-    staticImg.classList.add("hidden");
-    resetBgBtn.classList.remove("hidden");
-
-    if (record.type === "image/gif") {
-      bgVideo.pause();
-      bgVideo.classList.add("hidden");
-      bgGif.src = activeObjectUrl;
-      bgGif.classList.remove("hidden");
-    } else {
-      bgGif.classList.add("hidden");
-      bgVideo.src = activeObjectUrl;
-      bgVideo.classList.remove("hidden");
-      bgVideo.play().catch(() => {});
-    }
-  }
-
-  loadCustomMedia().then(applyMediaRecord).catch(() => {});
-
-  mediaUpload.addEventListener("change", async (e) => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    await saveCustomMedia(file);
-    applyMediaRecord({ blob: file, type: file.type });
-    mediaUpload.value = "";
-  });
-
-  resetBgBtn.addEventListener("click", async () => {
-    await clearCustomMedia();
-    applyMediaRecord(null);
-  });
 
   // ---------------------------------------------------------------------------
-  // 5. Dock Controls (Mystic FX & Astral Zen Mode)
+  // 4. Dock Controls (Mystic FX & Astral Zen Mode)
   // ---------------------------------------------------------------------------
   const toggleFxBtn = document.getElementById("toggle-fx-btn");
   const zenBtn = document.getElementById("zen-btn");
@@ -318,7 +214,7 @@
   });
 
   // ---------------------------------------------------------------------------
-  // 6. 60fps Animated Sorcerer Supreme Canvas Engine (Background Palette Only)
+  // 5. 60fps Animated Sorcerer Supreme Canvas Engine (Background Palette Only)
   // ---------------------------------------------------------------------------
   const canvas = document.getElementById("mystic-canvas");
   const ctx = canvas.getContext("2d");
@@ -469,8 +365,6 @@
     const shiftY = (-smoothY * 8).toFixed(2);
     const transformStr = `translate3d(${shiftX}px, ${shiftY}px, 0)`;
     staticImg.style.transform = transformStr;
-    bgVideo.style.transform = transformStr;
-    bgGif.style.transform = transformStr;
 
     if (fxEnabled) {
       ctx.clearRect(0, 0, width, height);

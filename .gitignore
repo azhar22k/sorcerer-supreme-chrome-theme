@@ -6,3 +6,4 @@ __pycache__/
 *.pem
 *.pak
 Cached Theme.pak
+.vscode/

@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Sorcerer Supreme: Dynamic Sanctum New Tab",
   "version": "2.0.0",
-  "description": "Dynamic 60fps Sorcerer Supreme & Marvel Comics New Tab Page companion using only the Sanctum Sanctorum palette — animated Eldritch mandalas, Eye of Agamotto glyphs, and custom MP4/WebM/GIF live wallpaper support.",
+  "description": "Dynamic 60fps Sorcerer Supreme & Marvel Comics New Tab Page companion using only the Sanctum Sanctorum palette — animated Eldritch mandalas, Eye of Agamotto glyphs, and customizable mystic portals.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
