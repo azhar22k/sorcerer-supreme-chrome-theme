@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab — Sanctum Sanctorum // Earth-616</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dynamic Background Layers -->
+  <div id="bg-stage" class="bg-stage">
+    <img id="bg-static-img" class="bg-media" src="assets/ntp_background.png" alt="" />
+    <video id="bg-video" class="bg-media hidden" autoplay loop muted playsinline></video>
+    <img id="bg-gif" class="bg-media hidden" alt="" />
+    <div class="bg-vignette"></div>
+    <canvas id="mystic-canvas"></canvas>
+  </div>
+
+  <!-- Main New Tab Sanctum Interface -->
+  <main id="sanctum-ui" class="sanctum-ui">
+    <header class="sanctum-header">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>EARTH-616 // SANCTUM SANCTORUM</span>
+      </div>
+      <div class="clock-block">
+        <div id="clock-time" class="clock-time">00:00</div>
+        <div id="clock-date" class="clock-date">EYE OF AGAMOTTO</div>
+      </div>
+    </header>
+
+    <section class="search-section">
+      <form id="search-form" class="search-bar" autocomplete="off">
+        <button type="button" id="engine-btn" class="engine-btn" title="Switch search engine">
+          <span id="engine-label">GOOGLE</span>
+        </button>
+        <input
+          id="search-input"
+          type="text"
+          placeholder="Search the Astral Plane or enter URL..."
+          autofocus
+        />
+        <button type="submit" class="search-submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <section class="shortcuts-section">
+      <div id="shortcuts-grid" class="shortcuts-grid"></div>
+    </section>
+  </main>
+
+  <!-- Add Portal Shortcut Modal -->
+  <div id="shortcut-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>OPEN MYSTIC PORTAL</span>
+        <button type="button" id="modal-close" class="icon-btn" aria-label="Close">×</button>
+      </div>
+      <form id="shortcut-form" class="modal-form">
+        <label>
+          <span>Label</span>
+          <input id="sc-name" type="text" placeholder="e.g. GitHub" maxlength="20" required />
+        </label>
+        <label>
+          <span>URL</span>
+          <input id="sc-url" type="text" placeholder="https://github.com" required />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="modal-cancel" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary">Conjure</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Control Dock & Comic Attribution Badge -->
+  <footer class="sanctum-dock">
+    <div class="dock-controls">
+      <button type="button" id="toggle-fx-btn" class="dock-btn active" title="Toggle 60fps animated Eldritch canvas">
+        MYSTIC FX: ON
+      </button>
+      <label class="dock-btn upload-label" title="Load a custom MP4, WebM, or GIF background">
+        UPLOAD VIDEO / GIF
+        <input id="media-upload" type="file" accept="video/mp4,video/webm,video/quicktime,image/gif" hidden />
+      </label>
+      <button type="button" id="reset-bg-btn" class="dock-btn hidden" title="Revert to default Sanctum artwork">
+        DEFAULT BG
+      </button>
+      <button type="button" id="zen-btn" class="dock-btn" title="Hide UI to view pure live artwork">
+        ASTRAL ZEN
+      </button>
+    </div>
+
+    <div class="comic-badge">
+      <div class="badge-emblem">
+        <span class="mini-seal"></span>
+      </div>
+      <div class="badge-text">
+        <strong>SANCTUM</strong>
+        <span>EARTH-616</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="newtab.js"></script>
+</body>
+</html>

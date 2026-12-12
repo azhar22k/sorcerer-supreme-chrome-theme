@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "Sorcerer Supreme: Mystic Arts & Comics",
+  "version": "2.0.0",
+  "description": "Full-browser Sorcerer Supreme & Marvel Comics Chrome theme using colors sampled directly from the Sanctum Sanctorum artwork: Eldritch gold trims, Cloak crimson toolbar, Agamotto emerald accents, and Dark Dimension Incognito mode.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/theme_frame.png",
+      "theme_frame_inactive": "images/theme_frame_inactive.png",
+      "theme_frame_incognito": "images/theme_frame_incognito.png",
+      "theme_frame_incognito_inactive": "images/theme_frame_incognito_inactive.png",
+      "theme_frame_overlay": "images/theme_frame_overlay.png",
+      "theme_frame_overlay_incognito": "images/theme_frame_overlay_incognito.png",
+      "theme_toolbar": "images/theme_toolbar.png",
+      "theme_tab_background": "images/theme_tab_background.png",
+      "theme_tab_background_inactive": "images/theme_tab_background_inactive.png",
+      "theme_tab_background_incognito": "images/theme_tab_background_incognito.png",
+      "theme_tab_background_incognito_inactive": "images/theme_tab_background_incognito_inactive.png",
+      "theme_ntp_background": "images/ntp_background.png",
+      "theme_ntp_attribution": "images/theme_ntp_attribution.png",
+      "theme_window_control_background": "images/theme_window_control_background.png"
+    },
+    "colors": {
+      "frame": [14, 13, 26],
+      "frame_inactive": [24, 23, 38],
+      "frame_incognito": [20, 12, 32],
+      "frame_incognito_inactive": [26, 20, 36],
+      "toolbar": [28, 17, 28],
+      "toolbar_text": [246, 232, 198],
+      "toolbar_button_icon": [226, 178, 82],
+      "button_background": [46, 22, 34],
+      "bookmark_text": [214, 220, 224],
+      "omnibox_background": [14, 13, 26],
+      "omnibox_text": [90, 215, 175],
+      "tab_text": [246, 232, 198],
+      "tab_background_text": [188, 196, 200],
+      "tab_background_text_inactive": [154, 163, 167],
+      "tab_background_text_incognito": [206, 176, 224],
+      "tab_background_text_incognito_inactive": [154, 140, 172],
+      "background_tab": [20, 19, 36],
+      "background_tab_inactive": [26, 25, 40],
+      "background_tab_incognito": [28, 17, 44],
+      "background_tab_incognito_inactive": [30, 24, 42],
+      "ntp_background": [14, 13, 26],
+      "ntp_text": [246, 232, 198],
+      "ntp_link": [90, 215, 175],
+      "ntp_header": [158, 42, 45],
+      "ntp_section": [22, 21, 38],
+      "control_background": [20, 19, 36]
+    },
+    "tints": {
+      "buttons": [0.11, 0.72, 0.60],
+      "frame": [0.68, 0.34, 0.08],
+      "frame_inactive": [0.68, 0.22, 0.14],
+      "frame_incognito": [0.78, 0.46, 0.12],
+      "frame_incognito_inactive": [0.78, 0.24, 0.14],
+      "background_tab": [0.68, 0.30, 0.12]
+    },
+    "properties": {
+      "ntp_background_alignment": "center",
+      "ntp_background_repeat": "no-repeat",
+      "ntp_logo_alternate": 1
+    }
+  }
+}
